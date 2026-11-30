@@ -176,7 +176,7 @@
     "@exploreEducatorsEyebrow": {"description": "Small label above the top educators section"},
     "exploreEducatorsTitle": "Learn from the best in their field",
     "@exploreEducatorsTitle": {"description": "Top educators section heading"},
-    "exploreEducatorsSubtitle": "Our top educators are active, highly rated, and passionate about helping you grow.",
+    "exploreEducatorsSubtitle": "Our top educators are active and passionate about helping you grow.",
     "@exploreEducatorsSubtitle": {"description": "Top educators section description"},
     "exploreClassProgress": "{percent}% of class done",
     "@exploreClassProgress": {
