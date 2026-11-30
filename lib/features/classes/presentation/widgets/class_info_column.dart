@@ -151,7 +151,6 @@ class _ClassProgressState extends State<_ClassProgress> {
         final progress =
             attendance?.fractionOf(widget.item.sessionCount) ??
             widget.item.progress;
-        final percent = (progress * 100).round();
         return TweenAnimationBuilder<double>(
           tween: Tween(end: progress),
           duration: AppMotion.slow,
@@ -176,9 +175,9 @@ class _ClassProgressState extends State<_ClassProgress> {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  attendance != null
-                      ? context.l10n.dashboardAttendedPercent(percent)
-                      : context.l10n.dashboardCompletedPercent(percent),
+                  context.l10n.dashboardCompletedPercent(
+                    (progress * 100).round(),
+                  ),
                   style: context.textTheme.bodySmall,
                 ),
               ),

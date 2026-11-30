@@ -80,8 +80,10 @@ class ExploreClassCard extends StatelessWidget {
                     style: context.textTheme.bodySmall,
                   ),
                   const Gap(AppSpacing.s8),
-                  _progress(context),
-                  const Gap(AppSpacing.s8),
+                  if (_showsProgress) ...[
+                    _progress(context),
+                    const Gap(AppSpacing.s8),
+                  ],
                   _dates(context, summary.dateRange),
                 ],
               ),
@@ -112,40 +114,29 @@ class ExploreClassCard extends StatelessWidget {
     );
   }
 
+  bool get _showsProgress =>
+      kind == ExploreClassCardKind.running || item.enrollmentLimit > 0;
+
   Widget _progress(BuildContext context) {
-    final small = context.textTheme.bodySmall;
     final double value;
-    final Widget label;
+    final String label;
     if (kind == ExploreClassCardKind.upcoming) {
       final total = item.enrollmentLimit;
-      value = total > 0 ? item.filledSlots / total : 0;
-      label = Text(
-        total > 0
-            ? context.l10n.exploreSpotsFilled(item.filledSlots, total)
-            : context.l10n.exploreLearners(item.filledSlots),
-        style: small?.copyWith(color: AppColors.successGreen),
-      );
+      value = item.filledSlots / total;
+      label = context.l10n.exploreSpotsFilled(item.filledSlots, total);
     } else {
       value = item.completion ?? classProgress(item.lengoalClass);
-      label = Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l10n.dashboardCompletedPercent((value * 100).round()),
-              style: small?.copyWith(color: AppColors.successGreen),
-            ),
-          ),
-          Text(
-            context.l10n.exploreLearners(item.lengoalClass.numberOfSubscribers),
-            style: small,
-          ),
-        ],
-      );
+      label = context.l10n.dashboardCompletedPercent((value * 100).round());
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        label,
+        Text(
+          label,
+          style: context.textTheme.bodySmall?.copyWith(
+            color: AppColors.successGreen,
+          ),
+        ),
         const Gap(AppSpacing.s4),
         ClipRRect(
           borderRadius: BorderRadius.circular(AppSpacing.radiusPill),

@@ -178,11 +178,6 @@
     "@exploreEducatorsTitle": {"description": "Top educators section heading"},
     "exploreEducatorsSubtitle": "Our top educators are active, highly rated, and passionate about helping you grow.",
     "@exploreEducatorsSubtitle": {"description": "Top educators section description"},
-    "exploreLearners": "{count, plural, =1{1 learner} other{{count} learners}}",
-    "@exploreLearners": {
-        "description": "Number of learners enrolled in a class",
-        "placeholders": {"count": {"type": "int"}}
-    },
     "exploreSpotsFilled": "{filled} of {total} spots filled",
     "@exploreSpotsFilled": {
         "description": "Enrollment progress on an upcoming class card",
@@ -265,12 +260,7 @@
     "@dashboardFreeTag": {"description": "Price tag on a class card that costs nothing"},
     "dashboardCompletedPercent": "{percent}% Completed",
     "@dashboardCompletedPercent": {
-        "description": "How much of the class has been taught, on a class card's progress bar",
-        "placeholders": {"percent": {"type": "int"}}
-    },
-    "dashboardAttendedPercent": "{percent}% Attended",
-    "@dashboardAttendedPercent": {
-        "description": "How much of the class the learner attended, under an enrolled class card's progress bar",
+        "description": "Progress label under a class card's progress bar",
         "placeholders": {"percent": {"type": "int"}}
     },
     "dashboardSignedOutMessage": "You've been signed out",
