@@ -99,9 +99,7 @@ class ExploreClassCard extends StatelessWidget {
                   ],
                   const Gap(12),
                   AppButton(
-                    label: lengoalClass.isSubscribed
-                        ? context.l10n.exploreViewClass
-                        : context.l10n.exploreJoinNow,
+                    label: context.l10n.exploreJoinNow,
                     height: 44,
                     onPressed: () => _open(context),
                   ),

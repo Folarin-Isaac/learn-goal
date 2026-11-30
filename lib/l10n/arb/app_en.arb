@@ -202,8 +202,6 @@
     "@exploreFillingFast": {"description": "Badge on an upcoming class that is mostly full"},
     "exploreJoinNow": "Join now",
     "@exploreJoinNow": {"description": "Button on an Explore class card"},
-    "exploreViewClass": "View class",
-    "@exploreViewClass": {"description": "Button on an Explore class card the learner already joined"},
     "exploreViewProfile": "View profile",
     "@exploreViewProfile": {"description": "Button on a top educator card"},
     "exploreRatings": "({count, plural, =1{1 rating} other{{count} ratings}})",

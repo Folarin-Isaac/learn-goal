@@ -117,7 +117,6 @@
     "exploreStartsDates": "Empieza {dates}",
     "exploreFillingFast": "Se llena rápido",
     "exploreJoinNow": "Unirme",
-    "exploreViewClass": "Ver clase",
     "exploreViewProfile": "Ver perfil",
     "exploreRatings": "({count, plural, =1{1 valoración} other{{count} valoraciones}})",
     "exploreActiveCohorts": "{count, plural, =1{1 cohorte activa} other{{count} cohortes activas}}",
