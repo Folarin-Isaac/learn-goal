@@ -53,8 +53,8 @@ class EducatorProfileHeroCard extends StatelessWidget {
                           ),
                         ),
                       ],
-                      const Gap(AppSpacing.s4),
-                      _Rating(profile: profile),
+                      // const Gap(AppSpacing.s4),
+                      // _Rating(profile: profile),
                     ],
                   ),
                 ),
@@ -152,38 +152,38 @@ class _Photo extends StatelessWidget {
   }
 }
 
-class _Rating extends StatelessWidget {
-  const new({required this.profile});
-
-  final EducatorProfile profile;
-
-  @override
-  Widget build(BuildContext context) {
-    final small = context.textTheme.bodySmall;
-    return Row(
-      children: [
-        Assets.icons.educatorStarIcon.svg(width: 16, height: 16),
-        const Gap(AppSpacing.s4),
-        Text(
-          profile.rating.toStringAsFixed(1),
-          style: small?.copyWith(
-            color: context.colors.onSurface,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const Gap(AppSpacing.s4),
-        Flexible(
-          child: Text(
-            context.l10n.exploreRatings(profile.reviewCount),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: small,
-          ),
-        ),
-      ],
-    );
-  }
-}
+// class _Rating extends StatelessWidget {
+//   const new({required this.profile});
+//
+//   final EducatorProfile profile;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final small = context.textTheme.bodySmall;
+//     return Row(
+//       children: [
+//         Assets.icons.educatorStarIcon.svg(width: 16, height: 16),
+//         const Gap(AppSpacing.s4),
+//         Text(
+//           profile.rating.toStringAsFixed(1),
+//           style: small?.copyWith(
+//             color: context.colors.onSurface,
+//             fontWeight: FontWeight.w700,
+//           ),
+//         ),
+//         const Gap(AppSpacing.s4),
+//         Flexible(
+//           child: Text(
+//             context.l10n.exploreRatings(profile.reviewCount),
+//             maxLines: 1,
+//             overflow: TextOverflow.ellipsis,
+//             style: small,
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }
 
 class _Chip extends StatelessWidget {
   const new({required this.label, required this.color, this.icon});

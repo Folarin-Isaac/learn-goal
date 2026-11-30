@@ -109,7 +109,7 @@ class ExploreEducatorCard extends StatelessWidget {
                   style: context.textTheme.titleMedium,
                 ),
               ),
-              if (educator.rating > 0) _Rating(educator: educator),
+              // if (educator.rating > 0) _Rating(educator: educator),
             ],
           ),
           const Gap(AppSpacing.s4),
@@ -255,31 +255,34 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
-class _Rating extends StatelessWidget {
-  const new({required this.educator});
-
-  final TopEducator educator;
-
-  @override
-  Widget build(BuildContext context) {
-    final small = context.textTheme.bodySmall;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          educator.rating.toStringAsFixed(1),
-          style: small?.copyWith(
-            color: context.colors.onSurface,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        if (educator.reviewCount > 0) ...[
-          const Gap(AppSpacing.s4),
-          Text(context.l10n.exploreRatings(educator.reviewCount), style: small),
-        ],
-        const Gap(AppSpacing.s4),
-        Assets.icons.educatorStarIcon.svg(width: 16, height: 16),
-      ],
-    );
-  }
-}
+// class _Rating extends StatelessWidget {
+//   const new({required this.educator});
+//
+//   final TopEducator educator;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final small = context.textTheme.bodySmall;
+//     return Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Text(
+//           educator.rating.toStringAsFixed(1),
+//           style: small?.copyWith(
+//             color: context.colors.onSurface,
+//             fontWeight: FontWeight.w700,
+//           ),
+//         ),
+//         if (educator.reviewCount > 0) ...[
+//           const Gap(AppSpacing.s4),
+//           Text(
+//             context.l10n.exploreRatings(educator.reviewCount),
+//             style: small,
+//           ),
+//         ],
+//         const Gap(AppSpacing.s4),
+//         Assets.icons.educatorStarIcon.svg(width: 16, height: 16),
+//       ],
+//     );
+//   }
+// }

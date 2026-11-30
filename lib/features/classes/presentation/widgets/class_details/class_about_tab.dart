@@ -110,19 +110,19 @@ class _EducatorSection extends StatelessWidget {
                 children: [
                   for (final line in details)
                     Text(line, style: context.textTheme.bodyMedium),
-                  if (educator.reviewCount > 0)
-                    Row(
-                      children: [
-                        Assets.icons.starIcon.svg(width: 14, height: 14),
-                        const Gap(4),
-                        Text(
-                          educator.averageRating.toStringAsFixed(1),
-                          style: context.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
+                  // if (educator.reviewCount > 0)
+                  //   Row(
+                  //     children: [
+                  //       Assets.icons.starIcon.svg(width: 14, height: 14),
+                  //       const Gap(4),
+                  //       Text(
+                  //         educator.averageRating.toStringAsFixed(1),
+                  //         style: context.textTheme.bodyMedium?.copyWith(
+                  //           fontWeight: FontWeight.w600,
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
                 ],
               ),
             ),
