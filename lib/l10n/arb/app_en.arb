@@ -178,7 +178,12 @@
     "@exploreEducatorsTitle": {"description": "Top educators section heading"},
     "exploreEducatorsSubtitle": "Our top educators are active, highly rated, and passionate about helping you grow.",
     "@exploreEducatorsSubtitle": {"description": "Top educators section description"},
-    "exploreSpotsFilled": "{filled} of {total} spots filled",
+    "exploreClassProgress": "{percent}% of class done",
+    "@exploreClassProgress": {
+        "description": "How far the class itself has gone, on an Explore class card",
+        "placeholders": {"percent": {"type": "int"}}
+    },
+    "exploreSpotsFilled":"{filled} of {total} spots filled",
     "@exploreSpotsFilled": {
         "description": "Enrollment progress on an upcoming class card",
         "placeholders": {"filled": {"type": "int"}, "total": {"type": "int"}}

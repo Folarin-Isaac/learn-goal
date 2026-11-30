@@ -126,7 +126,7 @@ class ExploreClassCard extends StatelessWidget {
       label = context.l10n.exploreSpotsFilled(item.filledSlots, total);
     } else {
       value = item.completion ?? classProgress(item.lengoalClass);
-      label = context.l10n.dashboardCompletedPercent((value * 100).round());
+      label = context.l10n.exploreClassProgress((value * 100).round());
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
