@@ -265,7 +265,12 @@
     "@dashboardFreeTag": {"description": "Price tag on a class card that costs nothing"},
     "dashboardCompletedPercent": "{percent}% Completed",
     "@dashboardCompletedPercent": {
-        "description": "Progress label under a class card's progress bar",
+        "description": "How much of the class has been taught, on a class card's progress bar",
+        "placeholders": {"percent": {"type": "int"}}
+    },
+    "dashboardAttendedPercent": "{percent}% Attended",
+    "@dashboardAttendedPercent": {
+        "description": "How much of the class the learner attended, under an enrolled class card's progress bar",
         "placeholders": {"percent": {"type": "int"}}
     },
     "dashboardSignedOutMessage": "You've been signed out",

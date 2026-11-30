@@ -6,7 +6,7 @@ import 'package:lengoal/features/classes/domain/entities/class_attendance.dart';
 import 'package:lengoal/features/classes/domain/usecases/get_class_attendance_usecase.dart';
 
 // App-wide cache of the learner's attendance per class, feeding the
-// "% Completed" bar on subscribed class cards. The endpoint is per class,
+// "% Attended" bar on subscribed class cards. The endpoint is per class,
 // so cards ask for their own row when they appear (`ensure`); results are
 // kept for [_freshFor] and at most [_maxConcurrent] requests run at once so
 // a long list never floods the API.

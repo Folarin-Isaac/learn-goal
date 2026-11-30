@@ -142,6 +142,7 @@
     "dashboardComingSoon": "Próximamente",
     "dashboardFreeTag": "Gratis",
     "dashboardCompletedPercent": "{percent}% completado",
+    "dashboardAttendedPercent": "{percent}% de asistencia",
     "dashboardSignedOutMessage": "Has cerrado sesión",
     "dashboardNavExplore": "Explorar",
     "dashboardNavDashboard": "Panel",
