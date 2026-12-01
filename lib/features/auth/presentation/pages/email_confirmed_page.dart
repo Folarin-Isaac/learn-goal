@@ -9,7 +9,7 @@ class EmailConfirmedPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: FillScrollView(
           padding: const EdgeInsets.all(AppSpacing.s24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,7 +32,7 @@ class EmailConfirmedPage extends StatelessWidget {
                 ),
               ),
               const Gap(AppSpacing.s24),
-              Text(
+              WholeWordText(
                 context.l10n.emailConfirmedTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
