@@ -14,7 +14,6 @@ class ClassDetail {
     required this.rating,
     required this.reviewCount,
     required this.outline,
-    required this.instructorTitle,
     required this.sessions,
     required this.quizzes,
     required this.materials,
@@ -41,7 +40,6 @@ class ClassDetail {
       rating: rating,
       reviewCount: reviews.length,
       outline: htmlToPlainText(lengoalClass.description ?? ''),
-      instructorTitle: lengoalClass.educatorTierName ?? '',
       sessions: [
         for (final session in scheduleOrder(lengoalClass.sessions, current))
           calendarSessionFor(session, host, current),
@@ -57,7 +55,6 @@ class ClassDetail {
   final double rating;
   final int reviewCount;
   final String outline;
-  final String instructorTitle;
   final List<CalendarSession> sessions;
   final List<ClassQuiz> quizzes;
   final List<ClassMaterial> materials;

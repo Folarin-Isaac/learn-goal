@@ -380,9 +380,9 @@
     "@classDetailsEnrollFree": {"description": "Enroll button on a free, not-yet-subscribed class (replaces Buy now)"},
     "classDetailsSaveClass": "Save class",
     "@classDetailsSaveClass": {"description": "Bookmark button on a not-yet-subscribed class"},
-    "classDetailsOutlineHeading": "Class outline",
-    "@classDetailsOutlineHeading": {"description": "About tab heading"},
-    "classDetailsAboutInstructor": "About the instructor : {name}",
+    "classDetailsOutlineHeading": "Description",
+    "@classDetailsOutlineHeading": {"description": "About tab heading above the class description"},
+    "classDetailsAboutInstructor": "About the Instructor: {name}",
     "@classDetailsAboutInstructor": {
         "description": "About tab instructor bio heading",
         "placeholders": {"name": {"type": "String"}}
@@ -455,8 +455,6 @@
     "@classDiscountFullPriceLabel": {"description": "Screen-reader label for the struck-through full price", "placeholders": {"price": {"type": "String"}}},
     "classDetailsAccessUntil": "Access to recordings and materials for this cohort will be available until {date}",
     "@classDetailsAccessUntil": {"description": "Banner above the class cover; the date is shown in bold", "placeholders": {"date": {"type": "String"}}},
-    "classDetailsYearsExperience": "{count, plural, =1{1 year of experience} other{{count} years of experience}}",
-    "@classDetailsYearsExperience": {"description": "Educator experience line in the About tab", "placeholders": {"count": {"type": "int"}}},
     "classDetailsShareText": "Join me in {className} on Lengoal: {link}",
     "@classDetailsShareText": {"description": "Message pre-filled in the share sheet for a class referral link", "placeholders": {"className": {"type": "String"}, "link": {"type": "String"}}},
     "classDetailsCertificateLocked": "Get a certificate by completing the entire course",
