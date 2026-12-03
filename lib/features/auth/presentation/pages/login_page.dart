@@ -47,7 +47,9 @@ class _LoginViewState extends State<_LoginView> {
           if (state.status == LoginStatus.emailNotConfirmed) {
             AppHaptics.selection();
             AppSnackbar.info(context.l10n.loginEmailNotConfirmed);
-            context.pushNamed(RouteNames.otpVerify, extra: state.email);
+            unawaited(
+              context.pushNamed(RouteNames.otpVerify, extra: state.email),
+            );
           }
           if (state.status == LoginStatus.success) {
             AppHaptics.success();

@@ -169,7 +169,8 @@ class _RegisterViewState extends State<_RegisterView> {
                       onPressed: () => _submit(context),
                     ),
                     const Gap(AppSpacing.s16),
-                    // GoogleSignInButton(onPressed: isSubmitting ? null : () {})
+                    // GoogleSignInButton(
+                    // onPressed: isSubmitting ? null : () {})
                     const Gap(AppSpacing.s16),
                     Center(
                       child: Wrap(
