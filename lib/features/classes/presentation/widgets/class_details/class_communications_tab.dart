@@ -68,7 +68,8 @@ class _ClassCommunicationsTabState extends State<ClassCommunicationsTab> {
                       child: CommunityComposer(
                         controller: _postController,
                         hint: l10n.classDiscussionPostHint,
-                        onSubmit: state.isSending(null) ? () {} : _sendPost,
+                        onSubmit: _sendPost,
+                        isLoading: state.isSending(null),
                       ),
                     ),
                   )

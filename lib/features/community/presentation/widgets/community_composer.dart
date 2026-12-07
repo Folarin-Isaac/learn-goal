@@ -8,6 +8,7 @@ class CommunityComposer extends StatelessWidget {
     super.key,
     this.avatarInitial,
     this.avatarColor,
+    this.isLoading = false,
   });
 
   final TextEditingController controller;
@@ -15,6 +16,7 @@ class CommunityComposer extends StatelessWidget {
   final VoidCallback onSubmit;
   final String? avatarInitial;
   final Color? avatarColor;
+  final bool isLoading;
 
   static const int _maxVisibleLines = 5;
   static const double _fieldRadius = 24;
@@ -82,8 +84,24 @@ class CommunityComposer extends StatelessWidget {
                   vertical: AppSpacing.s16,
                 ),
               ),
-              onPressed: enabled ? onSubmit : null,
-              child: Text(context.l10n.communityPostButton),
+              onPressed: isLoading ? () {} : (enabled ? onSubmit : null),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Opacity(
+                    opacity: isLoading ? 0 : 1,
+                    child: Text(context.l10n.communityPostButton),
+                  ),
+                  if (isLoading)
+                    SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: context.colors.onPrimary,
+                      ),
+                    ),
+                ],
+              ),
             );
           },
         ),

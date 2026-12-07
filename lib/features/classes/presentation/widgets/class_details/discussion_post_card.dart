@@ -163,7 +163,8 @@ class _DiscussionPostCardState extends State<DiscussionPostCard> {
               CommunityComposer(
                 controller: _replyController,
                 hint: l10n.classDiscussionReplyHint,
-                onSubmit: widget.isSendingReply ? () {} : _sendReply,
+                onSubmit: _sendReply,
+                isLoading: widget.isSendingReply,
               ),
             ],
           ],
