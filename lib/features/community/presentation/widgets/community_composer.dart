@@ -93,11 +93,11 @@ class CommunityComposer extends StatelessWidget {
                     child: Text(context.l10n.communityPostButton),
                   ),
                   if (isLoading)
-                    SizedBox.square(
+                    const SizedBox.square(
                       dimension: 16,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: context.colors.onPrimary,
+                        color: Colors.white,
                       ),
                     ),
                 ],
