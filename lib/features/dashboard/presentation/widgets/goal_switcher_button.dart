@@ -149,7 +149,7 @@ class _GoalSwitcherButtonState extends State<GoalSwitcherButton> {
                         const Gap(AppSpacing.s4),
                         Icon(
                           active != null
-                              ? Icons.keyboard_arrow_down
+                              ? Icons.unfold_more
                               : state.status == ActiveGoalStatus.failure
                               ? Icons.refresh
                               : Icons.add,
