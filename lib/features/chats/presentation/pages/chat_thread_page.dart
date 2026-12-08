@@ -74,6 +74,7 @@ class _ChatThreadViewState extends State<_ChatThreadView> {
   static const double _jumpThreshold = 400;
   static const double _atBottom = 120;
   static const Duration _groupWindow = Duration(minutes: 5);
+  static const double _compactBelow = 240;
 
   String get _classId => widget.lengoalClass.id;
 
@@ -662,47 +663,51 @@ class _ChatThreadViewState extends State<_ChatThreadView> {
                   context.colors.primary,
                 );
               }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _header(context),
-                  const Divider(height: 1),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(child: _body(context, state, cubit)),
-                        if (picker != null)
-                          Positioned(
-                            left: AppSpacing.s16,
-                            right: AppSpacing.s16,
-                            bottom: AppSpacing.s8,
-                            child: picker,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (state.status == ChatThreadStatus.loaded)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.s16,
-                        AppSpacing.s8,
-                        AppSpacing.s16,
-                        AppSpacing.s16,
-                      ),
-                      child: ChatComposer(
-                        controller: _composer,
-                        focusNode: _focus,
-                        isEditing: state.editing != null,
-                        isBusy: state.isSavingEdit,
-                        onCancelEdit: _cancelEdit,
-                        onSubmit: () => unawaited(_submit()),
-                        onAttach: () => unawaited(_pickAttachment()),
-                        banner: _replyTo == null
-                            ? null
-                            : _replyBanner(context, state, _replyTo!),
+              return LayoutBuilder(
+                builder: (context, constraints) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (constraints.maxHeight >= _compactBelow) ...[
+                      _header(context),
+                      const Divider(height: 1),
+                    ],
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(child: _body(context, state, cubit)),
+                          if (picker != null)
+                            Positioned(
+                              left: AppSpacing.s16,
+                              right: AppSpacing.s16,
+                              bottom: AppSpacing.s8,
+                              child: picker,
+                            ),
+                        ],
                       ),
                     ),
-                ],
+                    if (state.status == ChatThreadStatus.loaded)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.s16,
+                          AppSpacing.s8,
+                          AppSpacing.s16,
+                          AppSpacing.s16,
+                        ),
+                        child: ChatComposer(
+                          controller: _composer,
+                          focusNode: _focus,
+                          isEditing: state.editing != null,
+                          isBusy: state.isSavingEdit,
+                          onCancelEdit: _cancelEdit,
+                          onSubmit: () => unawaited(_submit()),
+                          onAttach: () => unawaited(_pickAttachment()),
+                          banner: _replyTo == null
+                              ? null
+                              : _replyBanner(context, state, _replyTo!),
+                        ),
+                      ),
+                  ],
+                ),
               );
             },
           ),

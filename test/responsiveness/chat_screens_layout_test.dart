@@ -223,7 +223,7 @@ const _sizes = <String, Size>{
 const _textScales = <double>[1, 1.3, 2];
 
 // The on-screen keyboard's share of the screen height.
-const _keyboardShare = 0.5;
+const _keyboardShare = 0.6;
 
 typedef _Page = ({String location, bool emptyThread});
 
@@ -233,12 +233,10 @@ final Map<String, _Page> _pages = {
   'ChatThreadPage (empty chat)': (location: '/thread', emptyThread: true),
 };
 
-// Accepted on 2026-12-01: both chat screens overflow slightly only with a
-// landscape phone, the keyboard open and 200% text at once (Android
-// usually shows a full-screen keyboard there). Fixing it would make the
-// header scroll away for everyone, so this one combination is skipped.
-bool _acceptedOverflow(Size size, double scale, {required bool keyboard}) =>
-    keyboard && scale >= 2 && size.width > size.height;
+// Below this height (a landscape phone with the keyboard up) both pages
+// hide their header so the list and the input still fit. Matches
+// _compactBelow in the pages.
+const _compactBelow = 240.0;
 
 Future<void> _loadFont(String family, String path) async {
   final bytes = File(path).readAsBytesSync();
@@ -264,63 +262,68 @@ void main() {
           for (final keyboard in [false, true]) {
             final state = keyboard ? 'open' : 'closed';
             final title = '$label, text x$scale, keyboard $state';
-            testWidgets(
-              title,
-              skip: _acceptedOverflow(size, scale, keyboard: keyboard),
-              (tester) async {
-                tester.view
-                  ..physicalSize = size
-                  ..devicePixelRatio = 1
-                  ..viewInsets = keyboard
-                      ? FakeViewPadding(bottom: size.height * _keyboardShare)
-                      : FakeViewPadding.zero;
-                addTearDown(tester.view.reset);
+            testWidgets(title, (tester) async {
+              tester.view
+                ..physicalSize = size
+                ..devicePixelRatio = 1
+                ..viewInsets = keyboard
+                    ? FakeViewPadding(bottom: size.height * _keyboardShare)
+                    : FakeViewPadding.zero;
+              addTearDown(tester.view.reset);
 
-                final router = GoRouter(
-                  initialLocation: page.location,
-                  routes: [
-                    GoRoute(
-                      path: '/chats',
-                      name: RouteNames.chats,
-                      builder: (context, state) => const ChatsListPage(),
-                    ),
-                    GoRoute(
-                      path: '/thread',
-                      name: RouteNames.chatThread,
-                      builder: (context, state) =>
-                          ChatThreadPage(lengoalClass: _classes.first),
-                    ),
-                  ],
-                );
-                addTearDown(router.dispose);
-
-                await tester.pumpWidget(
-                  MaterialApp.router(
-                    theme: AppTheme.light,
-                    routerConfig: router,
-                    localizationsDelegates:
-                        AppLocalizations.localizationsDelegates,
-                    supportedLocales: AppLocalizations.supportedLocales,
-                    builder: (context, child) => MediaQuery(
-                      data: MediaQuery.of(context)
-                          .copyWith(textScaler: TextScaler.linear(scale)),
-                      child: child!,
-                    ),
+              final router = GoRouter(
+                initialLocation: page.location,
+                routes: [
+                  GoRoute(
+                    path: '/chats',
+                    name: RouteNames.chats,
+                    builder: (context, state) => const ChatsListPage(),
                   ),
-                );
-                await tester.pump(const Duration(seconds: 1));
-                await tester.pump(const Duration(seconds: 1));
+                  GoRoute(
+                    path: '/thread',
+                    name: RouteNames.chatThread,
+                    builder: (context, state) =>
+                        ChatThreadPage(lengoalClass: _classes.first),
+                  ),
+                ],
+              );
+              addTearDown(router.dispose);
 
-                final list = find.byType(Scrollable);
-                if (list.evaluate().isNotEmpty) {
-                  await tester.fling(list.first, const Offset(0, 600), 2000);
-                  await tester.pump(const Duration(seconds: 1));
-                }
+              await tester.pumpWidget(
+                MaterialApp.router(
+                  theme: AppTheme.light,
+                  routerConfig: router,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  builder: (context, child) => MediaQuery(
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: TextScaler.linear(scale)),
+                    child: child!,
+                  ),
+                ),
+              );
+              await tester.pump(const Duration(seconds: 1));
+              await tester.pump(const Duration(seconds: 1));
 
-                await tester.pumpWidget(const SizedBox());
+              final keyboardHeight = keyboard
+                  ? size.height * _keyboardShare
+                  : 0.0;
+              final compact = size.height - keyboardHeight < _compactBelow;
+              final header = page.location == '/chats'
+                  ? find.text('Chats')
+                  : find.byIcon(Icons.info_outline_rounded);
+              expect(header, compact ? findsNothing : findsOneWidget);
+
+              final list = find.byType(Scrollable);
+              if (list.evaluate().isNotEmpty) {
+                await tester.fling(list.first, const Offset(0, 600), 2000);
                 await tester.pump(const Duration(seconds: 1));
-              },
-            );
+              }
+
+              await tester.pumpWidget(const SizedBox());
+              await tester.pump(const Duration(seconds: 1));
+            });
           }
         }
       }

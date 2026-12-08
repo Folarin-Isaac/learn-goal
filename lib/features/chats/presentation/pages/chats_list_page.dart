@@ -13,6 +13,8 @@ class ChatsListPage extends StatefulWidget {
 }
 
 class _ChatsListPageState extends State<ChatsListPage> {
+  static const double _compactBelow = 240;
+
   final ChatListCubit _cubit = getIt<ChatListCubit>()..start();
   final TextEditingController _search = TextEditingController();
   late final Timer _clock;
@@ -55,67 +57,72 @@ class _ChatsListPageState extends State<ChatsListPage> {
         value: _cubit,
         child: Scaffold(
           body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.s24,
-                    AppSpacing.s24,
-                    AppSpacing.s24,
-                    AppSpacing.s16,
-                  ),
-                  child: Entrance(
-                    child: Text(
-                      context.l10n.chatsTitle,
-                      style: context.textTheme.headlineSmall,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s24,
-                  ),
-                  child: Entrance(
-                    index: 1,
-                    child: TextField(
-                      autofillHints: null,
-                      controller: _search,
-                      onChanged: _cubit.search,
-                      textInputAction: TextInputAction.search,
-                      decoration: InputDecoration(
-                        hintText: context.l10n.chatsSearchHint,
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Assets.icons.searchIcon.svg(
-                            width: 20,
-                            height: 20,
-                          ),
+            child: LayoutBuilder(
+              builder: (context, constraints) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (constraints.maxHeight < _compactBelow)
+                    const Gap(AppSpacing.s16)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.s24,
+                        AppSpacing.s24,
+                        AppSpacing.s24,
+                        AppSpacing.s16,
+                      ),
+                      child: Entrance(
+                        child: Text(
+                          context.l10n.chatsTitle,
+                          style: context.textTheme.headlineSmall,
                         ),
-                        suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                          valueListenable: _search,
-                          builder: (context, value, _) => value.text.isEmpty
-                              ? const SizedBox.shrink()
-                              : IconButton(
-                                  tooltip: context.l10n.commonCancel,
-                                  icon: const Icon(Icons.close_rounded),
-                                  onPressed: () {
-                                    _search.clear();
-                                    _cubit.search('');
-                                  },
-                                ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s24,
+                    ),
+                    child: Entrance(
+                      index: 1,
+                      child: TextField(
+                        autofillHints: null,
+                        controller: _search,
+                        onChanged: _cubit.search,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: context.l10n.chatsSearchHint,
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Assets.icons.searchIcon.svg(
+                              width: 20,
+                              height: 20,
+                            ),
+                          ),
+                          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                            valueListenable: _search,
+                            builder: (context, value, _) => value.text.isEmpty
+                                ? const SizedBox.shrink()
+                                : IconButton(
+                                    tooltip: context.l10n.commonCancel,
+                                    icon: const Icon(Icons.close_rounded),
+                                    onPressed: () {
+                                      _search.clear();
+                                      _cubit.search('');
+                                    },
+                                  ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                const Gap(AppSpacing.s16),
-                Expanded(
-                  child: BlocBuilder<ChatListCubit, ChatListState>(
-                    builder: _body,
+                  const Gap(AppSpacing.s16),
+                  Expanded(
+                    child: BlocBuilder<ChatListCubit, ChatListState>(
+                      builder: _body,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
