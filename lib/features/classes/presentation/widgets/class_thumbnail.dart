@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lengoal/core/core.dart';
 import 'package:lengoal/features/classes/presentation/models/class_summary.dart';
@@ -63,6 +65,10 @@ class ClassCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pattern = item.coverPattern;
+    if (pattern != null) {
+      return _PatternCover(pattern: pattern, photoUrl: item.coverPhotoUrl);
+    }
     final imageUrl = item.imageUrl;
     return ColoredBox(
       color: item.thumbnailColor,
@@ -75,6 +81,9 @@ class ClassCover extends StatelessWidget {
                 return CachedNetworkImage(
                   imageUrl: imageUrl,
                   fit: BoxFit.cover,
+                  alignment: item.alignImageTop
+                      ? Alignment.topCenter
+                      : Alignment.center,
                   width: double.infinity,
                   height: double.infinity,
                   memCacheWidth: width.isFinite
@@ -85,6 +94,64 @@ class ClassCover extends StatelessWidget {
                 );
               },
             ),
+    );
+  }
+}
+
+class _PatternCover extends StatelessWidget {
+  const new({required this.pattern, this.photoUrl});
+
+  final ClassCoverPattern pattern;
+  final String? photoUrl;
+
+  static const double _heightShare = 0.92;
+  static const double _widthShare = 0.9;
+
+  AssetGenImage get _asset => switch (pattern) {
+    ClassCoverPattern.blue => Assets.images.classCoverPatternBlue,
+    ClassCoverPattern.green => Assets.images.classCoverPatternGreen,
+    ClassCoverPattern.pink => Assets.images.classCoverPatternPink,
+    ClassCoverPattern.yellow => Assets.images.classCoverPatternYellow,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final url = photoUrl;
+    return ColoredBox(
+      color: Colors.white,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _asset.image(fit: BoxFit.cover),
+          if (url != null)
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final diameter = math.min(
+                  constraints.maxHeight * _heightShare,
+                  constraints.maxWidth * _widthShare,
+                );
+                if (!diameter.isFinite || diameter <= 0) {
+                  return const SizedBox.shrink();
+                }
+                final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+                return Center(
+                  child: ClipOval(
+                    child: CachedNetworkImage(
+                      imageUrl: url,
+                      width: diameter,
+                      height: diameter,
+                      fit: BoxFit.cover,
+                      memCacheWidth: (diameter * pixelRatio).round(),
+                      fadeInDuration: AppMotion.base,
+                      errorWidget: (context, url, error) =>
+                          const SizedBox.shrink(),
+                    ),
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 }

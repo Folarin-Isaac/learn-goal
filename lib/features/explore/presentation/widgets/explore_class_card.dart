@@ -33,7 +33,7 @@ class ExploreClassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lengoalClass = item.lengoalClass;
-    final summary = ClassSummary.fromClass(lengoalClass);
+    final summary = ClassSummary.fromClass(lengoalClass, landingCover: true);
     final accent = lengoalClass.bgColorKey == null
         ? AppColors.successGreen
         : summary.thumbnailColor;

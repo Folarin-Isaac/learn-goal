@@ -13,6 +13,9 @@ class ClassSummary {
     required this.thumbnailColor,
     this.sessionCount = 0,
     this.imageUrl,
+    this.coverPattern,
+    this.coverPhotoUrl,
+    this.alignImageTop = false,
     this.priceLabel,
     this.originalPriceLabel,
     this.discount,
@@ -20,11 +23,20 @@ class ClassSummary {
     this.isSubscribed = false,
   });
 
-  factory fromClass(LengoalClass lengoalClass, {bool isFavorite = false}) {
+  factory fromClass(
+    LengoalClass lengoalClass, {
+    bool isFavorite = false,
+    bool landingCover = false,
+  }) {
     final discounted =
         !lengoalClass.isFree &&
         lengoalClass.discountPrice != null &&
         lengoalClass.discountPrice! < lengoalClass.price;
+    final colorKey = _nonEmpty(lengoalClass.bgColorKey);
+    final educatorPhoto = _nonEmpty(lengoalClass.educatorImageUrl);
+    final usesPattern = landingCover
+        ? lengoalClass.useEducatorAsCoverImage
+        : colorKey != null || educatorPhoto != null;
     return ClassSummary(
       id: lengoalClass.id,
       title: lengoalClass.cohortName,
@@ -36,7 +48,10 @@ class ClassSummary {
       progress: classProgress(lengoalClass),
       sessionCount: lengoalClass.sessions.length,
       thumbnailColor: classThumbnailColor(lengoalClass.bgColorKey),
-      imageUrl: lengoalClass.coverImageUrl,
+      imageUrl: _nonEmpty(lengoalClass.avatar),
+      coverPattern: usesPattern ? ClassCoverPattern.fromKey(colorKey) : null,
+      coverPhotoUrl: usesPattern ? educatorPhoto : null,
+      alignImageTop: !landingCover,
       priceLabel: lengoalClass.isFree
           ? null
           : formatNaira(lengoalClass.effectivePrice),
@@ -55,6 +70,9 @@ class ClassSummary {
   final int sessionCount;
   final Color thumbnailColor;
   final String? imageUrl;
+  final ClassCoverPattern? coverPattern;
+  final String? coverPhotoUrl;
+  final bool alignImageTop;
 
   final String? priceLabel;
   final String? originalPriceLabel;
@@ -103,3 +121,18 @@ const _classColors = <String, Color>{
 Color classThumbnailColor(String? key) {
   return _classColors[key?.toLowerCase()] ?? const Color(0xFFD9D9D9);
 }
+
+enum ClassCoverPattern {
+  blue,
+  green,
+  pink,
+  yellow;
+
+  static ClassCoverPattern fromKey(String? key) {
+    final name = key?.toLowerCase();
+    return values.where((p) => p.name == name).firstOrNull ?? blue;
+  }
+}
+
+String? _nonEmpty(String? value) =>
+    value == null || value.trim().isEmpty ? null : value;

@@ -70,11 +70,6 @@ class LengoalClass extends Equatable {
   final List<ClassSession> sessions;
   final List<ClassMaterialFile> materials;
 
-  String? get coverImageUrl {
-    final url = useEducatorAsCoverImage ? educatorImageUrl : avatar;
-    return (url == null || url.isEmpty) ? null : url;
-  }
-
   double get effectivePrice => discountPrice ?? price;
 
   LengoalClass asSubscribed() {

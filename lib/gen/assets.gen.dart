@@ -225,6 +225,22 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/class_cover_pattern_blue.png
+  AssetGenImage get classCoverPatternBlue =>
+      const AssetGenImage('assets/images/class_cover_pattern_blue.png');
+
+  /// File path: assets/images/class_cover_pattern_green.png
+  AssetGenImage get classCoverPatternGreen =>
+      const AssetGenImage('assets/images/class_cover_pattern_green.png');
+
+  /// File path: assets/images/class_cover_pattern_pink.png
+  AssetGenImage get classCoverPatternPink =>
+      const AssetGenImage('assets/images/class_cover_pattern_pink.png');
+
+  /// File path: assets/images/class_cover_pattern_yellow.png
+  AssetGenImage get classCoverPatternYellow =>
+      const AssetGenImage('assets/images/class_cover_pattern_yellow.png');
+
   /// File path: assets/images/educator_card_pattern.svg
   SvgGenImage get educatorCardPattern =>
       const SvgGenImage('assets/images/educator_card_pattern.svg');
@@ -262,6 +278,10 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    classCoverPatternBlue,
+    classCoverPatternGreen,
+    classCoverPatternPink,
+    classCoverPatternYellow,
     educatorCardPattern,
     envelopeIllustration,
     excelFileIcon,
