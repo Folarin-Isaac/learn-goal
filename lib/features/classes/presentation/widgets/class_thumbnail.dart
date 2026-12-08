@@ -123,34 +123,60 @@ class _PatternCover extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           _asset.image(fit: BoxFit.cover),
-          if (url != null)
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final diameter = math.min(
-                  constraints.maxHeight * _heightShare,
-                  constraints.maxWidth * _widthShare,
-                );
-                if (!diameter.isFinite || diameter <= 0) {
-                  return const SizedBox.shrink();
-                }
-                final pixelRatio = MediaQuery.devicePixelRatioOf(context);
-                return Center(
-                  child: ClipOval(
-                    child: CachedNetworkImage(
-                      imageUrl: url,
-                      width: diameter,
-                      height: diameter,
-                      fit: BoxFit.cover,
-                      memCacheWidth: (diameter * pixelRatio).round(),
-                      fadeInDuration: AppMotion.base,
-                      errorWidget: (context, url, error) =>
-                          const SizedBox.shrink(),
-                    ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final diameter = math.min(
+                constraints.maxHeight * _heightShare,
+                constraints.maxWidth * _widthShare,
+              );
+              if (!diameter.isFinite || diameter <= 0) {
+                return const SizedBox.shrink();
+              }
+              final placeholder = _PhotoPlaceholder(diameter: diameter);
+              if (url == null) return Center(child: placeholder);
+              final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+              return Center(
+                child: ClipOval(
+                  child: CachedNetworkImage(
+                    imageUrl: url,
+                    width: diameter,
+                    height: diameter,
+                    fit: BoxFit.cover,
+                    memCacheWidth: (diameter * pixelRatio).round(),
+                    fadeInDuration: AppMotion.base,
+                    errorWidget: (context, url, error) => placeholder,
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _PhotoPlaceholder extends StatelessWidget {
+  const new({required this.diameter});
+
+  final double diameter;
+
+  static const double _iconShare = 0.6;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: diameter,
+      height: diameter,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.panelGray,
+      ),
+      child: Icon(
+        Icons.person_rounded,
+        size: diameter * _iconShare,
+        color: AppColors.borderGray200,
       ),
     );
   }

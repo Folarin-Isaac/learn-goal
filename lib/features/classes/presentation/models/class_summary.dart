@@ -34,9 +34,12 @@ class ClassSummary {
         lengoalClass.discountPrice! < lengoalClass.price;
     final colorKey = _nonEmpty(lengoalClass.bgColorKey);
     final educatorPhoto = _nonEmpty(lengoalClass.educatorImageUrl);
-    final usesPattern = landingCover
+    final classImage = _nonEmpty(lengoalClass.avatar);
+    final webUsesPattern = landingCover
         ? lengoalClass.useEducatorAsCoverImage
         : colorKey != null || educatorPhoto != null;
+    final usesPattern =
+        webUsesPattern && (educatorPhoto != null || classImage == null);
     return ClassSummary(
       id: lengoalClass.id,
       title: lengoalClass.cohortName,
@@ -48,7 +51,7 @@ class ClassSummary {
       progress: classProgress(lengoalClass),
       sessionCount: lengoalClass.sessions.length,
       thumbnailColor: classThumbnailColor(lengoalClass.bgColorKey),
-      imageUrl: _nonEmpty(lengoalClass.avatar),
+      imageUrl: classImage,
       coverPattern: usesPattern ? ClassCoverPattern.fromKey(colorKey) : null,
       coverPhotoUrl: usesPattern ? educatorPhoto : null,
       alignImageTop: !landingCover,
