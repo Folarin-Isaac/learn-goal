@@ -65,35 +65,32 @@ class ClassCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pattern = item.coverPattern;
-    if (pattern != null) {
-      return _PatternCover(pattern: pattern, photoUrl: item.coverPhotoUrl);
-    }
+    final patternCover = _PatternCover(
+      pattern: item.coverPattern,
+      photoUrl: item.coverPhotoUrl,
+    );
     final imageUrl = item.imageUrl;
+    if (imageUrl == null) return patternCover;
     return ColoredBox(
       color: item.thumbnailColor,
-      child: imageUrl == null
-          ? const SizedBox.expand()
-          : LayoutBuilder(
-              builder: (context, constraints) {
-                final pixelRatio = MediaQuery.devicePixelRatioOf(context);
-                final width = constraints.maxWidth;
-                return CachedNetworkImage(
-                  imageUrl: imageUrl,
-                  fit: BoxFit.cover,
-                  alignment: item.alignImageTop
-                      ? Alignment.topCenter
-                      : Alignment.center,
-                  width: double.infinity,
-                  height: double.infinity,
-                  memCacheWidth: width.isFinite
-                      ? (width * pixelRatio).round()
-                      : null,
-                  fadeInDuration: AppMotion.base,
-                  errorWidget: (context, url, error) => const SizedBox.expand(),
-                );
-              },
-            ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+          final width = constraints.maxWidth;
+          return CachedNetworkImage(
+            imageUrl: imageUrl,
+            fit: BoxFit.cover,
+            alignment: item.alignImageTop
+                ? Alignment.topCenter
+                : Alignment.center,
+            width: double.infinity,
+            height: double.infinity,
+            memCacheWidth: width.isFinite ? (width * pixelRatio).round() : null,
+            fadeInDuration: AppMotion.base,
+            errorWidget: (context, url, error) => patternCover,
+          );
+        },
+      ),
     );
   }
 }

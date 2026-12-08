@@ -13,7 +13,7 @@ class ClassSummary {
     required this.thumbnailColor,
     this.sessionCount = 0,
     this.imageUrl,
-    this.coverPattern,
+    this.coverPattern = ClassCoverPattern.blue,
     this.coverPhotoUrl,
     this.alignImageTop = false,
     this.priceLabel,
@@ -51,9 +51,9 @@ class ClassSummary {
       progress: classProgress(lengoalClass),
       sessionCount: lengoalClass.sessions.length,
       thumbnailColor: classThumbnailColor(lengoalClass.bgColorKey),
-      imageUrl: classImage,
-      coverPattern: usesPattern ? ClassCoverPattern.fromKey(colorKey) : null,
-      coverPhotoUrl: usesPattern ? educatorPhoto : null,
+      imageUrl: usesPattern ? null : classImage,
+      coverPattern: ClassCoverPattern.fromKey(colorKey),
+      coverPhotoUrl: educatorPhoto,
       alignImageTop: !landingCover,
       priceLabel: lengoalClass.isFree
           ? null
@@ -73,7 +73,7 @@ class ClassSummary {
   final int sessionCount;
   final Color thumbnailColor;
   final String? imageUrl;
-  final ClassCoverPattern? coverPattern;
+  final ClassCoverPattern coverPattern;
   final String? coverPhotoUrl;
   final bool alignImageTop;
 
