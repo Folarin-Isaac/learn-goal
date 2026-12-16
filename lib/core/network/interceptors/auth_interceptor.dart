@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:lengoal/core/constants/storage_keys.dart';
-import 'package:lengoal/core/network/api_endpoints.dart';
+import 'package:lengoal/core/network/auth_api_endpoints.dart';
 import 'package:lengoal/core/storage/secure_storage_service.dart';
 
 // Attaches the bearer token to requests, and on a 401 tries one silent
@@ -31,14 +31,14 @@ class AuthInterceptor extends Interceptor {
   // expired token, so never trigger a refresh. change-password is
   // anonymous too (it authenticates with the old password).
   static const Set<String> _publicAuthEndpoints = {
-    ApiEndpoints.signUp,
-    ApiEndpoints.confirmEmail,
-    ApiEndpoints.login,
-    ApiEndpoints.resendOtp,
-    ApiEndpoints.forgotPassword,
-    ApiEndpoints.resetPassword,
-    ApiEndpoints.changePassword,
-    ApiEndpoints.refreshToken,
+    AuthApiEndpoints.signUp,
+    AuthApiEndpoints.confirmEmail,
+    AuthApiEndpoints.login,
+    AuthApiEndpoints.resendOtp,
+    AuthApiEndpoints.forgotPassword,
+    AuthApiEndpoints.resetPassword,
+    AuthApiEndpoints.changePassword,
+    AuthApiEndpoints.refreshToken,
   };
 
   @override
@@ -98,7 +98,7 @@ class AuthInterceptor extends Interceptor {
     try {
       final response = await Dio(BaseOptions(baseUrl: _dio.options.baseUrl))
           .post<Map<String, dynamic>>(
-            ApiEndpoints.refreshToken,
+            AuthApiEndpoints.refreshToken,
             data: {'refreshToken': refreshToken},
             options: Options(
               headers: {

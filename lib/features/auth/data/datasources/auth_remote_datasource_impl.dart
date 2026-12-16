@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:lengoal/core/error/exceptions.dart';
 import 'package:lengoal/core/network/api_client.dart';
-import 'package:lengoal/core/network/api_endpoints.dart';
+import 'package:lengoal/core/network/auth_api_endpoints.dart';
 import 'package:lengoal/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:lengoal/features/auth/data/models/user_model.dart';
 
@@ -21,7 +21,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.login,
+        AuthApiEndpoints.login,
         data: {
           'email': email,
           'password': password,
@@ -55,7 +55,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.signUp,
+        AuthApiEndpoints.signUp,
         data: {
           'firstName': firstName,
           'lastName': lastName,
@@ -76,7 +76,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> verifyOtp({required String email, required String otp}) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.confirmEmail,
+        AuthApiEndpoints.confirmEmail,
         data: {'email': email, 'otp': otp},
       );
       _unwrap(response.data!);
@@ -89,7 +89,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> resendOtp({required String email}) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.resendOtp,
+        AuthApiEndpoints.resendOtp,
         data: {'email': email},
       );
       _unwrap(response.data!);
@@ -102,7 +102,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<String> forgotPassword({required String email}) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.forgotPassword,
+        AuthApiEndpoints.forgotPassword,
         data: {'email': email},
       );
       return _unwrap(response.data!)['data'] as String;
@@ -119,7 +119,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.resetPassword,
+        AuthApiEndpoints.resetPassword,
         data: {'token': token, 'email': email, 'newPassword': password},
       );
       _unwrap(response.data!);
@@ -136,7 +136,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }) async {
     try {
       final response = await _apiClient.dio.post<Map<String, dynamic>>(
-        ApiEndpoints.changePassword,
+        AuthApiEndpoints.changePassword,
         data: {
           'email': email,
           'oldPassword': oldPassword,
@@ -162,7 +162,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> logout() async {
     try {
-      await _apiClient.dio.post<void>(ApiEndpoints.logout);
+      await _apiClient.dio.post<void>(AuthApiEndpoints.logout);
     } on DioException catch (e) {
       if (e.response == null) throw NetworkException();
       throw _mapException(e);

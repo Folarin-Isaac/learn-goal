@@ -52,7 +52,7 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
 class SkeletonBox extends StatelessWidget {
   const new({super.key, this.width, this.height = 14, this.radius = 8});
 
-  const SkeletonBox.circle({required double size, super.key})
+  const new circle({required double size, super.key})
     : width = size,
       height = size,
       radius = size / 2;

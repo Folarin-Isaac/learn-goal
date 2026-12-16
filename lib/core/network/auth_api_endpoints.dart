@@ -1,4 +1,4 @@
-class ApiEndpoints {
+class AuthApiEndpoints {
   const new();
 
   static const String signUp = '/api/v1/Authentication/sign-up';
