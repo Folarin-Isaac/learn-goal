@@ -29,7 +29,6 @@ export 'package:lengoal/core/widgets/google_sign_in_button.dart';
 export 'package:lengoal/core/widgets/loading_indicator.dart';
 export 'package:lengoal/core/widgets/numeric_keypad.dart';
 export 'package:lengoal/core/widgets/otp_input.dart';
-export 'package:lengoal/core/widgets/password_strength_bar.dart';
 export 'package:lengoal/core/widgets/route_visibility_listener.dart';
 export 'package:lengoal/core/widgets/whole_word_text.dart';
 export 'package:lengoal/gen/assets.gen.dart';
