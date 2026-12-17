@@ -80,30 +80,3 @@ class _EntranceState extends State<Entrance>
     );
   }
 }
-
-class StaggeredColumn extends StatelessWidget {
-  const new({
-    required this.children,
-    super.key,
-    this.crossAxisAlignment = CrossAxisAlignment.start,
-    this.mainAxisSize = MainAxisSize.max,
-    this.delay = Duration.zero,
-  });
-
-  final List<Widget> children;
-  final CrossAxisAlignment crossAxisAlignment;
-  final MainAxisSize mainAxisSize;
-  final Duration delay;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: crossAxisAlignment,
-      mainAxisSize: mainAxisSize,
-      children: [
-        for (var i = 0; i < children.length; i++)
-          Entrance(index: i, delay: delay, child: children[i]),
-      ],
-    );
-  }
-}

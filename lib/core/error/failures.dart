@@ -21,10 +21,6 @@ class CacheFailure extends Failure {
   const new([super.message = 'Could not read local data.']);
 }
 
-class ValidationFailure extends Failure {
-  const new(super.message);
-}
-
 class UnauthorizedFailure extends Failure {
   const new([super.message = 'Session expired. Please log in again.']);
 }
