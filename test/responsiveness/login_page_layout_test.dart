@@ -40,6 +40,7 @@ void main() {
         const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
         (call) async => call.method == 'readAll' ? <String, String>{} : null,
       );
+    loadTestEnv();
     await setupInjector();
   });
   tearDown(getIt.reset);

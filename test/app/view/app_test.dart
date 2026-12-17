@@ -14,6 +14,7 @@ void main() {
     // bootstrap.dart does at real app startup. ApiClient inside DI reads
     // Env.baseUrl, so the test settings have to be loaded first too.
     setUp(() async {
+      loadTestEnv();
       setupInjector();
     });
     tearDown(getIt.reset);
