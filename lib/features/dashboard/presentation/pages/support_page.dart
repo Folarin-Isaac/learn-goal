@@ -75,7 +75,9 @@ class SupportPage extends StatelessWidget {
                         //   label: context.l10n.profileSupportContactButton,
                         //   onPressed: () {
                         //     AppHaptics.selection();
-                        //     AppSnackbar.info(context.l10n.dashboardComingSoon);
+                        //     AppSnackbar.info(
+                        //       context.l10n.dashboardComingSoon,
+                        //     );
                         //   },
                         // ),
                       ],

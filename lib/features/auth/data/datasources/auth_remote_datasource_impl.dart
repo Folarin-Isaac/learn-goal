@@ -188,8 +188,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (e.response?.statusCode == 401) {
       return UnauthorizedException();
     }
-    final message = (e.response?.data is Map)
-        ? (e.response?.data['message'] as String? ??
+    final data = e.response?.data;
+    final message = data is Map
+        ? (data['message'] as String? ??
               'Something went wrong. Please try again.')
         : 'Something went wrong. Please try again.';
     return ServerException(message, e.response?.statusCode);

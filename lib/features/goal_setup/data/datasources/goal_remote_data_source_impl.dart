@@ -149,10 +149,11 @@ class GoalRemoteDataSourceImpl implements GoalRemoteDataSource {
     if (e.response?.statusCode == 401) {
       return UnauthorizedException();
     }
+    final data = e.response?.data;
     final String message;
-    if (e.response?.data is Map) {
+    if (data is Map) {
       message =
-          e.response?.data['message'] as String? ??
+          data['message'] as String? ??
           'Something went wrong. Please try again.';
     } else {
       message = 'Something went wrong. Please try again.';

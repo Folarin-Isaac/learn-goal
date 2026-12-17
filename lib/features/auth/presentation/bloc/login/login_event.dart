@@ -24,7 +24,7 @@ class LoginPasswordChanged extends LoginEvent {
 }
 
 class LoginKeepSignedInToggled extends LoginEvent {
-  const new(this.value);
+  const new({required this.value});
   final bool value;
 
   @override

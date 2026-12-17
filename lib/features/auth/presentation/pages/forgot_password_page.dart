@@ -43,9 +43,11 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
           }
           if (state.status == ForgotPasswordStatus.success) {
             AppHaptics.success();
-            context.pushNamed(
-              RouteNames.resetPasswordSent,
-              extra: (email: state.email, token: state.resetToken),
+            unawaited(
+              context.pushNamed(
+                RouteNames.resetPasswordSent,
+                extra: (email: state.email, token: state.resetToken),
+              ),
             );
           }
         },

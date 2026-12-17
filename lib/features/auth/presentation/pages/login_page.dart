@@ -121,7 +121,7 @@ class _LoginViewState extends State<_LoginView> {
                                   AppHaptics.selection();
                                   context.read<LoginBloc>().add(
                                     LoginKeepSignedInToggled(
-                                      !state.keepSignedIn,
+                                      value: !state.keepSignedIn,
                                     ),
                                   );
                                 },
@@ -146,7 +146,7 @@ class _LoginViewState extends State<_LoginView> {
                                               AppHaptics.selection();
                                               context.read<LoginBloc>().add(
                                                 LoginKeepSignedInToggled(
-                                                  value ?? false,
+                                                  value: value ?? false,
                                                 ),
                                               );
                                             },
