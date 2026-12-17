@@ -3,7 +3,7 @@ part of 'register_bloc.dart';
 enum RegisterStatus { initial, submitting, success, failure }
 
 class RegisterState extends Equatable {
-  const RegisterState({
+  const new({
     this.firstName = '',
     this.lastName = '',
     this.email = '',

@@ -5,7 +5,7 @@ enum DiscussionUserRole {
   educator(2),
   learner(4);
 
-  DiscussionUserRole(this.code);
+  new(this.code);
 
   final int code;
 

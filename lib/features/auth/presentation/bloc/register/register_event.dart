@@ -1,14 +1,14 @@
 part of 'register_bloc.dart';
 
 sealed class RegisterEvent extends Equatable {
-  const RegisterEvent();
+  const new();
 
   @override
   List<Object?> get props => [];
 }
 
 class RegisterFirstNameChanged extends RegisterEvent {
-  const RegisterFirstNameChanged(this.firstName);
+  const new(this.firstName);
   final String firstName;
 
   @override
@@ -16,7 +16,7 @@ class RegisterFirstNameChanged extends RegisterEvent {
 }
 
 class RegisterLastNameChanged extends RegisterEvent {
-  const RegisterLastNameChanged(this.lastName);
+  const new(this.lastName);
   final String lastName;
 
   @override
@@ -24,7 +24,7 @@ class RegisterLastNameChanged extends RegisterEvent {
 }
 
 class RegisterEmailChanged extends RegisterEvent {
-  const RegisterEmailChanged(this.email);
+  const new(this.email);
   final String email;
 
   @override
@@ -32,7 +32,7 @@ class RegisterEmailChanged extends RegisterEvent {
 }
 
 class RegisterPhoneNumberChanged extends RegisterEvent {
-  const RegisterPhoneNumberChanged(this.phoneNumber);
+  const new(this.phoneNumber);
   final String phoneNumber;
 
   @override
@@ -40,7 +40,7 @@ class RegisterPhoneNumberChanged extends RegisterEvent {
 }
 
 class RegisterPasswordChanged extends RegisterEvent {
-  const RegisterPasswordChanged(this.password);
+  const new(this.password);
   final String password;
 
   @override
@@ -48,7 +48,7 @@ class RegisterPasswordChanged extends RegisterEvent {
 }
 
 class RegisterConfirmPasswordChanged extends RegisterEvent {
-  const RegisterConfirmPasswordChanged(this.confirmPassword);
+  const new(this.confirmPassword);
   final String confirmPassword;
 
   @override
@@ -56,5 +56,5 @@ class RegisterConfirmPasswordChanged extends RegisterEvent {
 }
 
 class RegisterSubmitted extends RegisterEvent {
-  const RegisterSubmitted();
+  const new();
 }
