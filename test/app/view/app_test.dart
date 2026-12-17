@@ -1,5 +1,4 @@
-// ignore_for_file: prefer_const_constructors
-
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lengoal/app/app.dart';
 import 'package:lengoal/core/di/injector.dart';
@@ -14,13 +13,25 @@ void main() {
     // bootstrap.dart does at real app startup. ApiClient inside DI reads
     // Env.baseUrl, so the test settings have to be loaded first too.
     setUp(() async {
+      // Startup checks the connection and reads the saved session from
+      // secure storage. Tests have no device, so answer as "online" with
+      // nothing saved (a signed-out user).
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        ..setMockMethodCallHandler(
+          const MethodChannel('dev.fluttercommunity.plus/connectivity'),
+          (call) async => ['wifi'],
+        )
+        ..setMockMethodCallHandler(
+          const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
+          (call) async => call.method == 'readAll' ? <String, String>{} : null,
+        );
       loadTestEnv();
-      setupInjector();
+      await setupInjector();
     });
     tearDown(getIt.reset);
 
     testWidgets('renders LoginPage when unauthenticated', (tester) async {
-      await tester.pumpWidget(App());
+      await tester.pumpWidget(const App());
       await tester.pumpAndSettle();
       expect(find.byType(LoginPage), findsOneWidget);
     });
