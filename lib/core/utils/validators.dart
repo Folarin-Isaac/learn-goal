@@ -338,17 +338,6 @@ class Validators {
     return null;
   }
 
-  // Count of strongPassword's criteria met (0-4). Backs the
-  // strength bar's fill amount.
-  static int passwordStrength(String value) {
-    var score = 0;
-    if (value.length >= 8) score++;
-    if (_uppercase.hasMatch(value)) score++;
-    if (_lowercase.hasMatch(value)) score++;
-    if (_specialChar.hasMatch(value)) score++;
-    return score;
-  }
-
   static String? notEmpty(BuildContext context, String? value, String field) {
     if (value == null || value.trim().isEmpty) {
       return context.l10n.validationRequired(field);

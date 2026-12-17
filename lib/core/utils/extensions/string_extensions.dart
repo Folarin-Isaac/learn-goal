@@ -3,12 +3,5 @@ final RegExp emailPattern = RegExp(
 );
 
 extension StringExtensions on String {
-  String get capitalize =>
-      isEmpty ? this : '${this[0].toUpperCase()}${substring(1)}';
-
   bool get isValidEmail => emailPattern.hasMatch(trim());
-}
-
-extension NullableStringExtensions on String? {
-  bool get isNullOrEmpty => this == null || this!.trim().isEmpty;
 }

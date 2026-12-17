@@ -12,9 +12,6 @@ extension ContextExtensions on BuildContext {
   // mode swaps in the same light brand blue as the theme's primary.
   Color get accentForeground =>
       isDarkMode ? AppColors.brandBlueOnDark : AppColors.accentBlue;
-  MediaQueryData get mediaQuery => MediaQuery.of(this);
-  Size get screenSize => MediaQuery.sizeOf(this);
-  EdgeInsets get viewInsets => MediaQuery.viewInsetsOf(this);
 
   void unfocus() => FocusScope.of(this).unfocus();
 }
