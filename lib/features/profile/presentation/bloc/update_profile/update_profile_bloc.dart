@@ -10,13 +10,10 @@ part 'update_profile_state.dart';
 
 class UpdateProfileBloc extends Bloc<UpdateProfileEvent, UpdateProfileState> {
   new({
-    required GetLearnerProfileUseCase getLearnerProfileUseCase,
-    required UpdateLearnerProfileUseCase updateLearnerProfileUseCase,
-    required UploadFileUseCase uploadFileUseCase,
-  }) : _getLearnerProfileUseCase = getLearnerProfileUseCase,
-       _updateLearnerProfileUseCase = updateLearnerProfileUseCase,
-       _uploadFileUseCase = uploadFileUseCase,
-       super(const UpdateProfileState()) {
+    required this._getLearnerProfileUseCase,
+    required this._updateLearnerProfileUseCase,
+    required this._uploadFileUseCase,
+  }) : super(const UpdateProfileState()) {
     on<UpdateProfileStarted>(_onStarted);
     on<UpdateProfileAvatarPicked>(_onAvatarPicked);
     on<UpdateProfileSubmitted>(_onSubmitted);

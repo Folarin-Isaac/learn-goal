@@ -56,9 +56,16 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
-    - .env.development
-    - .env.staging
-    - .env.production
+    # Each build bundles only its own flavor's settings.
+    - path: .env.development
+      flavors:
+        - development
+    - path: .env.staging
+      flavors:
+        - staging
+    - path: .env.production
+      flavors:
+        - production
   fonts:
     - family: Inter
       fonts:

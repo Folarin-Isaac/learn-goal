@@ -4,9 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lengoal/app/app.dart';
 import 'package:lengoal/core/di/injector.dart';
-import 'package:lengoal/core/env/env.dart';
 import 'package:lengoal/core/widgets/content_width_limiter.dart';
 import 'package:lengoal/features/auth/presentation/pages/login_page.dart';
+
+import '../helpers/helpers.dart';
 
 const _sizes = <String, Size>{
   'small phone 320x568': Size(320, 568),
@@ -39,7 +40,6 @@ void main() {
         const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
         (call) async => call.method == 'readAll' ? <String, String>{} : null,
       );
-    await Env.load(Flavor.development);
     await setupInjector();
   });
   tearDown(getIt.reset);
