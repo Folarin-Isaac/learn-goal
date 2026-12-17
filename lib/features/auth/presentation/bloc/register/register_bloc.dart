@@ -7,9 +7,7 @@ part 'register_event.dart';
 part 'register_state.dart';
 
 class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
-  RegisterBloc({required RegisterUseCase registerUseCase})
-    : _registerUseCase = registerUseCase,
-      super(const RegisterState()) {
+  new({required this._registerUseCase}) : super(const RegisterState()) {
     // Resets status to initial on every field change, so a stale
     // status can't re-trigger the listener (see LoginBloc for why).
     on<RegisterFirstNameChanged>(

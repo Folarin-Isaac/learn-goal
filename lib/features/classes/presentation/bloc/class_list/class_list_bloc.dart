@@ -58,17 +58,12 @@ typedef _Snapshot = ({
 class ClassListBloc extends Bloc<ClassListEvent, ClassListState> {
   new({
     required this.source,
-    required GetSubscribedClassesUseCase getSubscribedClassesUseCase,
-    required GetRecommendedClassesUseCase getRecommendedClassesUseCase,
-    required GetRecommendedClassesPageUseCase getRecommendedClassesPageUseCase,
-    required GetSavedClassesUseCase getSavedClassesUseCase,
-    required SetClassSavedUseCase setClassSavedUseCase,
-  }) : _getSubscribedClassesUseCase = getSubscribedClassesUseCase,
-       _getRecommendedClassesUseCase = getRecommendedClassesUseCase,
-       _getRecommendedClassesPageUseCase = getRecommendedClassesPageUseCase,
-       _getSavedClassesUseCase = getSavedClassesUseCase,
-       _setClassSavedUseCase = setClassSavedUseCase,
-       super(const ClassListState()) {
+    required this._getSubscribedClassesUseCase,
+    required this._getRecommendedClassesUseCase,
+    required this._getRecommendedClassesPageUseCase,
+    required this._getSavedClassesUseCase,
+    required this._setClassSavedUseCase,
+  }) : super(const ClassListState()) {
     on<ClassListRequested>(_onRequested);
     on<ClassListScopeChanged>(_onScopeChanged);
     on<ClassListMoreRequested>(_onMoreRequested);

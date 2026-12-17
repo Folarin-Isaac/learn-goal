@@ -13,13 +13,10 @@ part 'goal_setup_state.dart';
 // depends on the last. Created via ShellRoute — see app_router.dart.
 class GoalSetupBloc extends Bloc<GoalSetupEvent, GoalSetupState> {
   new({
-    required GetCategoriesUseCase getCategoriesUseCase,
-    required GetGoalsUseCase getGoalsUseCase,
-    required SaveGoalUseCase saveGoalUseCase,
-  }) : _getCategoriesUseCase = getCategoriesUseCase,
-       _getGoalsUseCase = getGoalsUseCase,
-       _saveGoalUseCase = saveGoalUseCase,
-       super(const GoalSetupState()) {
+    required this._getCategoriesUseCase,
+    required this._getGoalsUseCase,
+    required this._saveGoalUseCase,
+  }) : super(const GoalSetupState()) {
     on<GoalSetupStarted>(_onStarted);
     on<GoalCategoryQueryChanged>(
       (event, emit) => emit(state.copyWith(categoryQuery: event.query)),

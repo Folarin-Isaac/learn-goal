@@ -9,12 +9,8 @@ part 'login_event.dart';
 part 'login_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
-  new({
-    required LoginUseCase loginUseCase,
-    required ResendOtpUseCase resendOtpUseCase,
-  }) : _loginUseCase = loginUseCase,
-       _resendOtpUseCase = resendOtpUseCase,
-       super(const LoginState()) {
+  new({required this._loginUseCase, required this._resendOtpUseCase})
+    : super(const LoginState()) {
     // Resets status to initial on every field change — otherwise a
     // stale status survives and re-fires the listener's old side effect.
     on<LoginEmailChanged>(

@@ -7,9 +7,8 @@ part 'forgot_password_state.dart';
 
 class ForgotPasswordBloc
     extends Bloc<ForgotPasswordEvent, ForgotPasswordState> {
-  new({required ForgotPasswordUseCase forgotPasswordUseCase})
-    : _forgotPasswordUseCase = forgotPasswordUseCase,
-      super(const ForgotPasswordState()) {
+  new({required this._forgotPasswordUseCase})
+    : super(const ForgotPasswordState()) {
     // Resets status to initial so a stale failure doesn't re-trigger
     // the listener's old snackbar (see LoginBloc for the full reason).
     on<ForgotPasswordEmailChanged>(

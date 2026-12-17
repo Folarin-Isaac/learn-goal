@@ -7,9 +7,8 @@ part 'change_password_state.dart';
 
 class ChangePasswordBloc
     extends Bloc<ChangePasswordEvent, ChangePasswordState> {
-  new({required ChangePasswordUseCase changePasswordUseCase})
-    : _changePasswordUseCase = changePasswordUseCase,
-      super(const ChangePasswordState()) {
+  new({required this._changePasswordUseCase})
+    : super(const ChangePasswordState()) {
     on<ChangePasswordSubmitted>(_onSubmitted);
   }
 

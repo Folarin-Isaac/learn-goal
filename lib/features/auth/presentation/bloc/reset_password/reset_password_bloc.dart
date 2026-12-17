@@ -9,9 +9,8 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   new({
     required String email,
     required String token,
-    required ResetPasswordUseCase resetPasswordUseCase,
-  }) : _resetPasswordUseCase = resetPasswordUseCase,
-       super(ResetPasswordState(email: email, token: token)) {
+    required this._resetPasswordUseCase,
+  }) : super(ResetPasswordState(email: email, token: token)) {
     // Every field-changed handler resets status back to initial — see
     // the equivalent comment in LoginBloc for why this matters.
     on<ResetPasswordChanged>(

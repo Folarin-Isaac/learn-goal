@@ -7,9 +7,7 @@ part 'class_search_event.dart';
 part 'class_search_state.dart';
 
 class ClassSearchBloc extends Bloc<ClassSearchEvent, ClassSearchState> {
-  new({required SearchClassesUseCase searchClassesUseCase})
-    : _searchClassesUseCase = searchClassesUseCase,
-      super(const ClassSearchState()) {
+  new({required this._searchClassesUseCase}) : super(const ClassSearchState()) {
     on<ClassSearchQueryChanged>(_onQueryChanged);
     on<ClassSearchMoreRequested>(_onMoreRequested);
   }
